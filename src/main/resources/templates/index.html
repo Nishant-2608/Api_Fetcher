@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <title>Public REST API Consumer</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9fafb; }
+        h1 { color: #2b6cb0; }
+        input[type=text] { width: 70%; padding: 8px; }
+        button { padding: 8px 16px; background-color: #2b6cb0; color: white; border: none; border-radius: 5px; }
+        pre { background: #1e293b; color: #f8fafc; padding: 15px; border-radius: 10px; overflow-x: auto; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h1>🌐 Public REST API Consumer</h1>
+
+<form action="/fetch" method="get">
+    <label for="url">Enter API URL:</label><br>
+    <input type="text" id="url" name="url" placeholder="https://api.github.com/users/octocat" required>
+    <button type="submit">Fetch Data</button>
+</form>
+
+<hr>
+
+<div th:if="${error}">
+    <p class="error" th:text="${error}"></p>
+</div>
+
+<div th:if="${responseBody}">
+    <h3>✅ Response from <span th:text="${url}"></span></h3>
+    <p>Status Code: <b th:text="${status}"></b></p>
+    <pre><code class="language-json" th:text="${responseBody}"></code></pre>
+</div>
+
+</body>
+</html>
